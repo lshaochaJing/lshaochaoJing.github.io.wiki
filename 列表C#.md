@@ -60,6 +60,67 @@ foreach (int item in intList)
 }
 ```
 
+```csharp
+using System;
+
+public class Program
+{
+    public static void Main()
+    {
+        int[] numbers = new int[5]; // 创建大小为5的整数数组
+        numbers[0] = 1; // 给数组第一个元素赋值
+        numbers[1] = 2; // 给数组第二个元素赋值
+        numbers[2] = 3; // 给数组第三个元素赋值
+        numbers[3] = 4; // 给数组第四个元素赋值
+        numbers[4] = 5; // 给数组第五个元素赋值
+
+        for (int i = 0; i <= 5; i++) // 循环访问数组元素，注意数组下标的范围是 0 到 4
+        {
+            Console.WriteLine(numbers[i]); // 输出数组元素的值
+        }
+    }
+}
+```
+
+注释已添加到代码中，下面是代码的输出结果和可能出现的错误以及相应的解决办法：
+
+输出结果：
+```
+1
+2
+3
+4
+5
+System.IndexOutOfRangeException: '索引超出了数组界限。'
+```
+
+可能出现的错误及解决办法：
+1. 错误：`System.IndexOutOfRangeException` 异常，索引超出了数组界限。
+   解决办法：在 for 循环中，需要将循环条件的判断改为 `i < 5`，以保证访问的下标范围在数组的有效范围内。
+
+修正后的代码如下：
+```csharp
+using System;
+
+public class Program
+{
+    public static void Main()
+    {
+        int[] numbers = new int[5];
+        numbers[0] = 1;
+        numbers[1] = 2;
+        numbers[2] = 3;
+        numbers[3] = 4;
+        numbers[4] = 5;
+
+        for (int i = 0; i < 5; i++)
+        {
+            Console.WriteLine(numbers[i]);
+        }
+    }
+}
+```
+
 ### 在C#中，常见的与列表（List）有关的现成方法包括：
 
 1. `Add`：向列表末尾添加一个元素，返回值为无。
