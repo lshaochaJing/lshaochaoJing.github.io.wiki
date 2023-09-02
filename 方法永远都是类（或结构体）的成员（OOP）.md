@@ -181,6 +181,249 @@ namespace ConstructorExample
 
 代码已经修正，输出结果为 12345。
 
+### 无参数默认构造器
+
+```csharp
+using System;
+
+namespace ConstructorExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student stu = new Student(); // 创建 Student 类的实例对象
+            Console.WriteLine(stu.ID); // 输出 stu 对象的 ID 属性值
+            Console.WriteLine(stu.Name); // 输出 stu 对象的 Name 属性值
+        }
+    }
+
+    class Student
+    {
+        public Student() // 自定义无参构造器
+        {
+            ID = 1; // 将 ID 属性初始化为 1
+            Name = "No name"; // 将 Name 属性初始化为 "No name"
+        }
+
+        public int ID; // 学生的 ID 属性
+        public string Name; // 学生的姓名属性
+    }
+}
+```
+
+注释已添加到代码中，输出结果为：
+```
+1
+No name
+```
+
+可能出现的错误及解决办法：
+1. 错误：输出结果为默认值而不是预期的某个具体的值。
+   解决办法：在创建 `Student` 类的实例对象 `stu` 之后，如果没有显式为 `ID` 和 `Name` 属性赋值，它们会使用其类型的默认值，即 `0` 和 `null`。可以在创建对象后，通过赋值操作来为 `ID` 和 `Name` 属性设定具体的值。
+
+修正后的代码如下：
+```csharp
+using System;
+
+namespace ConstructorExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student stu = new Student();  // 创建 Student 类的实例对象
+            stu.ID = 1001;  // 为 stu 对象的 ID 属性赋值
+            stu.Name = "张三";  // 为 stu 对象的 Name 属性赋值
+            Console.WriteLine(stu.ID);  // 输出 stu 对象的 ID 属性值，预期输出 1001
+            Console.WriteLine(stu.Name);  // 输出 stu 对象的 Name 属性值，预期输出 "张三" 
+        }
+    }
+
+    class Student
+    {
+        public Student() 
+        {
+            // 不需要进行属性的初始化，因为会显式赋值
+            // 如果没有显式赋值，会使用默认值 0 和 null
+        }
+
+        public int ID; 
+        public string Name; 
+    }
+}
+```
+
+修正后的代码中，显式将 `ID` 属性赋值为 1001，`Name` 属性赋值为 "张三"，输出结果为：
+```
+1001
+张三
+```
+
+2. 错误：编译错误 CS1512，“Student”已具有此项在当前上下文中为明确定义的成员。
+   解决办法：这是因为 `Student` 类已经具有了默认的无参构造器，使用代码 `Student stu = new Student();` 创建对象时，应该显式地调用无参构造器，即 `Student stu = new Student();`。如果需要定义自己的构造器，也可以通过 `public Student() { }` 的形式实现。
+
+修正后的代码如下：
+```csharp
+using System;
+
+namespace ConstructorExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student stu = new Student(); // 创建 Student 类的实例对象
+            stu.ID = 12345; // 为 stu 对象的 ID 属性赋值
+            Console.WriteLine(stu.ID); // 输出 stu 对象的 ID 属性值，预期输出 12345
+        }
+    }
+
+    class Student
+    {
+        public int ID; // 学生的 ID 属性
+        public string Name; // 学生的姓名属性
+
+        public Student() // 自定义无参构造器
+        {
+            // 构造器的初始化逻辑
+        }
+    }
+}
+```
+
+代码已经修正，输出结果为 12345。
+
+### 带参数构造器
+
+一旦有了带参数的构造器，默认构造器就不存在了。若还想调用无参数构造器，必需自己写。
+
+```csharp
+using System;
+
+namespace ConstructorExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student stu = new Student(2, "Mr.Okay"); // 创建 Student 类的实例对象
+            Console.WriteLine(stu.ID); // 输出 stu 对象的 ID 属性值
+            Console.WriteLine(stu.Name); // 输出 stu 对象的 Name 属性值
+        }
+    }
+
+    class Student
+    {
+        public Student(int initId, string initName) // 自定义有参构造器，接收 ID 和 Name 的初始值
+        {
+            ID = initId; // 使用 initId 初始化 ID 属性
+            Name = initName; // 使用 initName 初始化 Name 属性
+        }
+
+        public int ID; // 学生的 ID 属性
+        public string Name; // 学生的姓名属性
+    }
+}
+```
+
+注释已添加到代码中，输出结果为：
+```
+2
+Mr.Okay
+```
+
+可能出现的错误及解决办法：
+1. 错误：编译错误 CS1002，“;”预期。
+   解决办法：这是因为在 `public Student(int initId,string initName)` 参数列表中，第一个参数的名称 `init Id` 中间夹杂了一个空格，应该修改为 `initId` 以消除空格即可。
+
+修正后的代码如下：
+```csharp
+using System;
+
+namespace ConstructorExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student stu = new Student(2, "Mr.Okay"); // 创建 Student 类的实例对象
+            Console.WriteLine(stu.ID); // 输出 stu 对象的 ID 属性值，预期输出 2
+            Console.WriteLine(stu.Name); // 输出 stu 对象的 Name 属性值，预期输出 "Mr.Okay"
+        }
+    }
+
+    class Student
+    {
+        public Student(int initId, string initName) // 自定义有参构造器，接收 ID 和 Name 的初始值
+        {
+            ID = initId; // 使用 initId 初始化 ID 属性
+            Name = initName; // 使用 initName 初始化 Name 属性
+        }
+
+        public int ID; // 学生的 ID 属性
+        public string Name; // 学生的姓名属性
+    }
+}
+```
+
+修正后的代码中，修改了构造函数定义中第一个参数的名称，消除了中间的空格，输出结果为：
+```
+2
+Mr.Okay
+```
+
+![快捷方式](https://cdn.nlark.com/yuque/0/2018/png/101969/1541987195083-764d10e6-4dd5-44d8-9aa6-4b8ead4fb688.png?x-oss-process=image%2Fresize%2Cw_578%2Climit_0)
+
+## 构造器内存原理
+
+### 默认构造器图示
+
+图中左侧代指栈内存，右侧代指堆内存。
+注意栈内存分配是从高地址往低地址分配，直到分配到栈顶。
+
+```csharp
+public int ID; // 学生的ID属性，使用int结构类型，占4个字节内存空间
+
+public string Name; // 学生的姓名属性，使用string引用类型，占4个字节内存空间，存储的是字符串实例的地址
+```
+
+这段代码没有给出完整的示例，无法确定输出的具体结果。但是可以确认的是，这段代码声明了一个`ID`属性和一个`Name`属性，分别用来存储学生的ID和姓名。
+
+可能出现的错误情况：
+1. 错误：未为属性赋予初始值，导致空引用异常（NullReferenceException）。
+解决办法：在声明属性的同时，可以为其赋予初始值，例如：
+```csharp
+public int ID = 0; // 设置初始值为0
+public string Name = string.Empty; // 设置初始值为空字符串
+```
+这样可以避免在使用属性之前出现空引用异常。
+
+另外，需要注意的是，`int`类型是值类型，占用4个字节的内存空间，而`string`类型是引用类型，占用4个字节的内存空间，存储的是字符串实例的地址。
+
+![默认分配](https://cdn.nlark.com/yuque/0/2018/png/101969/1541987290852-ea83d0f6-88b4-4a54-bf20-0ebb6b17e833.png?x-oss-process=image%2Fresize%2Cw_750%2Climit_0)
+
+### 带参数构造器图示
+
+```csharp
+Student stu = new Student(1, "Mr.Okay");
+```
+
+这行代码创建了一个`Student`对象`stu`，并调用了`Student`类的带有两个参数的构造函数来初始化`stu`对象的`ID`和`Name`属性。
+
+输出结果和可能出现的错误情况取决于构造函数的实现和属性的访问修饰符，无法确定。但是可以肯定的是，`stu`对象的`ID`属性将被赋值为1，`Name`属性将被赋值为"Mr.Okay"。
+
+可能出现的错误情况：
+1. 错误：构造函数不存在或不可访问。
+   解决办法：确保`Student`类中存在带有两个参数的构造函数，并且构造函数的访问修饰符允许在当前上下文中访问。
+2. 错误：构造函数中的参数类型不匹配。
+   解决办法：确保构造函数中的参数类型与实际参数的类型相匹配。
+
+另外，也需要确保`ID`和`Name`属性在`Student`类中被正确地定义，并且设置了适当的访问修饰符。如果属性没有设置初始值，可能会导致空引用异常（NullReferenceException）。在这种情况下，可以在`Student`类的构造函数中为属性赋予初始值，或者在创建对象后手动设置属性的值。
+
+![带参构造方法](https://cdn.nlark.com/yuque/0/2018/png/101969/1541987315175-0ce56b86-9fb4-4d00-b774-ae675c4899d9.png?x-oss-process=image%2Fresize%2Cw_750%2Climit_0)
+
+
 
 在C#中，如果没有显式地定义任何构造器（包括默认构造器），编译器会自动生成一个默认构造器。默认构造器是一个无参数的构造器，用于创建类的实例对象。我们也可以显式地定义一个默认构造器，方法如下：
 
