@@ -187,3 +187,159 @@ obj代表你希望锁定的对象，注意一下几点：
 
 以书店卖书为例
 
+```csharp
+using System;
+using System.Threading;
+
+class Program
+{
+    // 主程序入口
+    static void Main(string[] args)
+    {
+        BookShop book = new BookShop();
+
+        // 创建两个线程同时访问 Sale 方法
+        Thread t1 = new Thread(book.Sale);
+        Thread t2 = new Thread(book.Sale);
+
+        // 启动线程
+        t1.Start();
+        t2.Start();
+
+        Console.ReadKey(); // 等待用户按下任意键结束程序
+    }
+}
+
+class BookShop
+{
+    // 剩余图书数量
+    public int num = 1;
+    
+    private static readonly object locker = new object();
+
+    public void Sale()
+    {
+        lock (locker) // 使用锁来保护临界区
+        {
+            int tmp = num;
+            if (tmp > 0) // 判断是否有书，如果有就可以卖
+            {
+                Thread.Sleep(1000); // 模拟售书过程耗时
+                num -= 1;
+                Console.WriteLine("售出一本图书，还剩余{0}本", num);
+            }
+            else
+            {
+                Console.WriteLine("没有了");
+            }
+        }
+    }
+}
+```
+
+代码解析：
+- 在主程序入口(Main)中，创建了一个 BookShop 类的实例对象 book。
+- 创建了两个线程 t1 和 t2，它们同时访问 book 对象的 Sale 方法。
+- 在 Sale 方法中，使用 lock 语句来获取一个互斥锁，以保证每次只有一个线程可以访问临界区代码。
+- Sale 方法中先将剩余图书数量保存到 tmp 变量中，然后进行判断：
+  - 如果剩余数量大于 0，表示还有图书可以卖，线程会休眠1秒模拟售书过程，然后将剩余数量减1，并输出剩余图书数量。
+  - 如果剩余数量等于 0，表示没有图书可卖，直接输出 "没有了"。
+- 主线程调用 ReadKey 方法等待用户按下任意键，以防止程序立即结束。
+
+输出结果：
+```
+售出一本图书，还剩余0本
+没有了
+```
+
+由于两个线程同时访问了 Sale 方法，但是由于锁的存在，只有一个线程可以进入临界区执行售书操作。所以最终只有一本图书被售出，剩余数量为 0。另一个线程因为没有剩余图书而直接输出 "没有了"。
+
+##  跨线程访问
+
+例子：点击测试按钮，给文本框赋值
+
+![品牌](https://img-blog.csdnimg.cn/img_convert/36b6de201f17d675a4e1be04ef37cd73.png)
+
+代码如下：
+
+```csharp
+private void myBtn_Click(object sender, EventArgs e)
+{
+    // 创建一个新的线程 thread1，并启动线程
+    Thread thread1 = new Thread(SetValue);
+    thread1.Start();
+}
+
+private void SetValue()
+{
+    // 修改 myTxtBox 的 Text 属性为 0-9999 之间的整数
+    for (int i = 0; i < 10000; i++)
+    {
+        this.myTxtBox.Text = i.ToString();
+    }
+}
+```
+
+代码解析：
+- myBtn_Click 方法是按钮的点击事件处理方法，当用户点击按钮时会被调用。
+- 在 myBtn_Click 方法中，创建了一个名为 thread1 的新线程，并通过 Start 方法启动了线程，使线程开始执行。
+- SetValue 方法是 thread1 所执行的函数。
+- 在 SetValue 方法中，使用 for 循环逐一将数字（0-9999）转换成字符串并赋值给 myTxtBox 的 Text 属性。由于该方法在主线程中被调用，并且UI控件被挂在主线程中，所以在循环的过程中该主线程会被阻塞，其他的用户操作不会得到执行。
+
+输出结果：
+由于代码对 UI 线程产生了阻塞，所以界面在循环执行期间会一直停滞不动，直到循环结束。最终界面会显示 "9999"。如果想要避免 UI 线程被阻塞，可以考虑使用异步方法或者使用BackgroundWorker组件等技术。比如可以使用 System.Threading.Tasks.Task.Run 方法来异步运行 SetValue 方法，从而避免 UI 线程的阻塞。
+
+
+执行代码会出现以下错误信息：
+
+![eroor](https://img-blog.csdnimg.cn/img_convert/064b3338d573eba5db4c04f2ef7a2b11.png)
+
+出现该错误的原因是：myTxtBox是由主线程创建的，thread1线程是另外一个线程，在.NET上执行的是托管代码， 
+C#强制要求这些代码必须是线程安全的，即不允许跨线程访问Windows窗体的控件 
+
+ 解决的方法：
+
+```csharp
+public Form1()
+{
+    InitializeComponent();
+}
+
+// 点击按钮开启一个新线程
+private void myBtn_Click(object sender, EventArgs e)
+{
+    // 创建一个名为 thread1 的新线程，并将 SetValues 方法作为线程执行的函数
+    Thread thread1 = new Thread(SetValues);
+    // 设置线程为后台线程，当前台线程结束时，程序会自动关闭后台线程
+    thread1.IsBackground = true;
+    // 启动线程
+    thread1.Start();
+}
+
+// 新线程给文本框赋值
+private void SetValues()
+{
+    // 定义一个Action委托，用于操作UI控件更新
+    Action<int> setVal = (i) => { this.myTxtBox.Text = i.ToString(); };
+    for (int i = 0; i < 10000; i++)
+    {
+        // 将文本框的赋值操作封装成setVal委托，然后通过Invoke方法调用委托来更新UI控件（此处因为需要在UI线程上修改UI控件，所以我们在Invoke方法中执行委托来保证UI线程安全）
+        this.myTxtBox.Invoke(setVal, i);
+    }
+}
+```
+
+代码解析：
+- Form1 是主窗口类，默认包含一个名为 InitializeComponent 的方法，用于进行窗口和UI控件的初始化。
+- myBtn_Click 方法是按钮的点击事件处理方法，当用户点击按钮时，会创建一个名为 thread1 的新线程，并将 SetValues 方法作为线程执行的函数。
+- 在SetValues 方法中，先使用Action委托定义了一个setVal方法，用于执行UI更新的操作。然后通过for循环，将数字（0-9999）传递给setVal委托以更新文本框的内容。
+- 为了保证UI线程安全，我们使用Invoke方法将UI更新的操作委托调度到UI线程上执行。
+
+输出结果：
+点击按钮后，新线程开始执行，并在循环过程中将数字（0-9999）显示在文本框中。在执行期间，主线程没有发生阻塞，界面可以流畅地响应用户操作。
+
+
+![had found](https://img-blog.csdnimg.cn/img_convert/64611216c0d687c461a23508587eb694.png)
+
+　　**Invoke**：在“拥有控件的基础窗口句柄的线程”  即在本例的主线程上执行委托，这样就不存在跨线程访问了 ，因此还是线程安全的。
+
