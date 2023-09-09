@@ -1,5 +1,7 @@
 # C#装/拆箱
 
+危害：装箱和拆箱操作很容易使用，但性能损失比较大，遍历许多项时尤其如此。
+
 进阶：[（Boxing 和 UnBoxing）](https://blog.csdn.net/qiaoquan3/article/details/51439726)
 
 ## 引言
