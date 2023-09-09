@@ -1,4 +1,4 @@
-## [异步编程学习之路（二）-通](异步编程学习之路（二）-通过Synchronized实现线程安全的多线程)过Synchronized实现线程安全的多线程
+## [异步编程学习之路（二）‐通过Synchronized实现线程安全的多线程](https://blog.csdn.net/qq_19734597/article/details/85174886)
 
 前文我们通过Thread实现了几种线程不安全的[多线程](https://so.csdn.net/so/search?q=%E5%A4%9A%E7%BA%BF%E7%A8%8B&spm=1001.2101.3001.7020)写法，导致最后的结果与预期的值不一样。
 
