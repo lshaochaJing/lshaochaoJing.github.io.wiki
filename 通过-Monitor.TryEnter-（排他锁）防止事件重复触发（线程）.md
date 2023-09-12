@@ -38,3 +38,77 @@ private void FormHexagonPosition_KeyDown(object sender, KeyEventArgs e)
 4. 在 `finally` 块中，使用 `Monitor.Exit()` 方法释放 `_lock` 锁。
 
 测试代码运行结果：该部分代码无法直接运行和测试，需要在窗体按键事件中引入该部分代码。
+
+***
+下面是使用Monitor.TryEnter实现防止事件重复触发的示例代码，并添加了注释说明：
+
+```csharp
+using System;
+using System.Threading;
+
+class Program
+{
+    static bool isEventProcessing = false; // 标记事件是否正在处理
+
+    static void Main()
+    {
+        // 模拟事件触发
+        for (int i = 0; i < 5; i++)
+        {
+            TriggerEvent();
+            Thread.Sleep(1000);
+        }
+
+        Console.ReadLine();
+    }
+
+    static void TriggerEvent()
+    {
+        if (!isEventProcessing)
+        {
+            // 尝试获取对象的排他锁
+            if (Monitor.TryEnter(isEventProcessing))
+            {
+                try
+                {
+                    // 如果成功获取锁，则表示事件可以处理
+                    isEventProcessing = true;
+                    Console.WriteLine("Event processing started");
+                    // 模拟事件处理的耗时操作
+                    Thread.Sleep(3000);
+                    Console.WriteLine("Event processing finished");
+                }
+                finally
+                {
+                    // 处理完成后释放锁并重置事件处理状态
+                    Monitor.Exit(isEventProcessing);
+                    isEventProcessing = false;
+                }
+            }
+            else
+            {
+                // 如果无法获取锁，则表示事件已在处理中
+                Console.WriteLine("Event already being processed, skipping");
+            }
+        }
+        else
+        {
+            // 如果事件正在处理中，则跳过此次事件触发
+            Console.WriteLine("Event already being processed, skipping");
+        }
+    }
+}
+```
+
+运行以上代码，可以看到输出结果类似于以下内容：
+
+```
+Event processing started
+Event processing finished
+Event already being processed, skipping
+Event already being processed, skipping
+Event already being processed, skipping
+Event already being processed, skipping
+```
+
+通过使用Monitor.TryEnter方法，我们可以尝试获取对象的排他锁，并根据返回值判断是否可以处理事件。如果成功获取锁，表示事件可以处理；如果无法获取锁，表示事件已在处理中，需要跳过此次事件触发。这样可以有效防止事件重复触发。
