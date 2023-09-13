@@ -23,6 +23,25 @@ A:当列表的容量改变了。整个集合就要重新分配到一个新的内
 List<int> intList = new List<int>(10); 
 ```
 
+***
+
+根据您提供的代码：`var int intList=new List<int>();`，有以下错误和问题：
+
+1. 错误的 `var int` 声明：`var` 关键字是用于自动推断变量类型的。在这里，您用 `var` 声明 `int` 类型的变量，是不正确的。正确的声明方式应该是直接使用 `var` 来推断变量类型，例如 `var intList = new List<int>();`。
+
+2. 类型推断不一致：尽管已经修正了 `var int` 的问题，但 `intList` 变量被推断为 `List<int>` 类型，但是声明的类型却是 `var`，这意味着无法将 `List<int>` 类型的实例赋值给 `var` 类型的变量。应将变量的类型声明为 `List<int>`，而不是使用 `var`。
+
+修正后的代码应如下所示：
+```csharp
+List<int> intList = new List<int>();
+```
+
+这样就能正确地声明一个名为 `intList` 的变量，其类型为 `List<int>`，并且创建一个 `int` 类型的列表实例。
+
+***
+
+
+
 使用capcity 属性可以获取和设置集合的容量。
 
 ```csharp
@@ -57,6 +76,22 @@ stringList.Add("胜雪");
 ```csharp
  racers.Insert(3, new Racer(6, "Phil", "Hill", "USA", 3));
 ```
+
+***
+根据您提供的代码：`stringList.Insert(3,new (6,"LSC","CKQ","ZWJ",3));`，有以下错误和问题：
+
+1. `new (6,"LSC","CKQ","ZWJ",3)` 的使用：在代码中，您使用了 `new` 关键字后面带上 `(6,"LSC","CKQ","ZWJ",3)`，这种写法是不正确的。我们通常使用 `new` 关键字来实例化对象，后面需要跟上类的构造函数或匿名类型的初始化器。
+
+2. 类型的错误或不匹配：根据代码中的 `stringList`，我们可以猜测 `stringList` 是一个 `List<string>` 类型的集合。然而，您试图在 `stringList` 的第三个位置（索引值为3）插入一个对象，并且这个对象的类型并不是 `string`。这将导致类型不匹配的错误。
+
+修正后的代码将根据您的意图来修改，确保插入的对象类型与集合类型一致：
+```csharp
+stringList.Insert(3, "LSC"); // 以字符串 "LSC" 插入到 stringList 的第三个位置
+```
+
+上述代码将在 `stringList` 的第三个位置（索引值为3）插入字符串 "LSC"。
+
+***
 
 方法InsertRange() 提供了插入大量元素的功能，类似于AddRange() 方法。如果索引集大于集合中的元素个数。就抛出ArrumentOutOfRangeException 异常。
 
