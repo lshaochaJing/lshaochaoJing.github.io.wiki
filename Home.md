@@ -1,5 +1,15 @@
 [知乎高内聚低耦合](https://zhuanlan.zhihu.com/p/615474735)
 
+***
+
+### Code Snippet
+
+1.  foreach + Tab * 2
+1.  cw + Tab * 2 == Cosole.WriteLine();
+
+
+
+***
 
 [CSDN高内聚低耦合](https://blog.csdn.net/whahu1989/article/details/104078432)
 
