@@ -1,3 +1,10 @@
+[知乎高内聚低耦合](https://zhuanlan.zhihu.com/p/615474735)
+
+
+[CSDN高内聚低耦合](https://blog.csdn.net/whahu1989/article/details/104078432)
+
+
+
 # 有状态方法与无状态方法
 在软件开发项目中，“状态”这个词用于描述执行环境在特定时刻的状态。
 
