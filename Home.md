@@ -121,3 +121,15 @@ new 运算符执行以下几项重要操作：
 * 在调用有状态方法时，需要创建类的实例，并访问对象的方法。
 * 使用 new 运算符创建类的新实例。
 * 类的实例称为对象。
+
+> ● Type 又名数据类型（Data Type）
+> *    A data type is a homogeneous collection of values, effectively presented, equipped with a set of operations which manipulate these values.
+> *    是数据在内存中存储时的“型号”
+> *    小内存容纳大尺寸数据会丢失精度、发生错误
+> *    大内存容纳小尺寸数据会导致浪费
+> *    编程语言的数据类型与数据的数据类型不完全相同
+
+> ● 强类型语言与弱类型语言的比较
+> *    强类型：编写程序时，程序中的数据受到数据类型的约束，即强类型编程语言
+> *    弱类型：数据受类型约束不严格，或基本不受约束，即弱类型编程语言（如 JavaScript 动态类型）
+> *    C# 从 4.0 开始引入了 Dynamic，让它可以利用动态语言的一些特性，但 C# 依然是强类型编程语言
