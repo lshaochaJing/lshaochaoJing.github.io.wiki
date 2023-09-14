@@ -2,6 +2,7 @@
 
 [天呐](https://www.yuque.com/yuejiangliu/dotnet/timothy-csharp-005?inner=3xOL6)
 
+[数据在内存中如何运行](https://www.bilibili.com/video/BV13b411b7Ht?t=3599.3&p=6)
 
 [知乎高内聚低耦合](https://zhuanlan.zhihu.com/p/615474735)
 
