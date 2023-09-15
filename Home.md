@@ -15,6 +15,8 @@
 1.  foreach + Tab * 2
 1.  cw + Tab * 2 == Cosole.WriteLine();
 
+1. Code Snippet 
+1. ctor + TAB * 2：快速生成构造器代码片段 
 
 
 ***
