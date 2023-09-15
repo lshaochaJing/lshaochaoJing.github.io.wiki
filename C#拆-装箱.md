@@ -1,5 +1,9 @@
 # C#装/拆箱
 
+[装箱就是](https://www.bilibili.com/video/BV13b411b7Ht?t=5425.0&p=7)
+
+装箱就是把栈（值类型大本营、局部变量）里边的值类型封装成object类型的实例存储到堆里边（引用类型集中营、成员变量）去；拆箱就是将堆里边object类型的值根据我们的要求拆分成所需要的数据类型，存储到栈里边去的操作。
+
 危害：装箱和拆箱操作很容易使用，但性能损失比较大，遍历许多项时尤其如此。
 
 进阶：[（Boxing 和 UnBoxing）](https://blog.csdn.net/qiaoquan3/article/details/51439726)
