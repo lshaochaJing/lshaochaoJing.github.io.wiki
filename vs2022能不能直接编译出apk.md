@@ -1,0 +1,2 @@
+vs2022能不能直接编译出apk
+能。vs2022在完成应用程序的编译开发后，使用Visual Studio2022将应用程序能直接打包成apk文件，并发布到Google Play商携兆店或其他应用告隐闷商店中袜弯。apk是英文AndroidPackage的缩写，也就是常说的Android系统安装包。
