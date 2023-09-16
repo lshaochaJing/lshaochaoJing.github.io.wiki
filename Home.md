@@ -14,12 +14,24 @@
 
 1.  foreach + Tab * 2
 1.  cw + Tab * 2 == Cosole.WriteLine();
+***
+
 
 1. ctor + TAB * 2：快速生成构造器代码片段 
-![https://cdn.nlark.com/yuque/0/2018/png/101969/1541987195083-764d10e6-4dd5-44d8-9aa6-4b8ead4fb688.png?x-oss-process=image%2Fresize%2Cw_578%2Climit_0](构造器)
+![快速生成构造器](https://cdn.nlark.com/yuque/0/2018/png/101969/1541987195083-764d10e6-4dd5-44d8-9aa6-4b8ead4fb688.png?x-oss-process=image%2Fresize%2Cw_578%2Climit_0)
 
+Code Snippet
 
-***
+1. prop + 2 * TAB：属性的简略声明
+
+2. propfull + 2 * TAB：属性的完整声明
+
+![属性的声明](https://cdn.nlark.com/yuque/0/2018/png/101969/1542076410568-1447a7ab-ced9-40a5-a193-5e94bc6ed59f.png?x-oss-process=image%2Fresize%2Cw_700%2Climit_0)
+
+> Code Snippet
+
+> index + 2 * TAB：快速声明索引器
+
 
 [CSDN高内聚低耦合](https://blog.csdn.net/whahu1989/article/details/104078432)
 
