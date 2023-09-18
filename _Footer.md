@@ -1,5 +1,7 @@
 如何将代码对齐？**Ctrl+K+D（三个键同时按下）**
 
+![各类操作符](https://cdn.nlark.com/yuque/0/2018/png/101969/1542070850082-08fb9a53-a161-47f5-a4de-d91117fc4b3a.png?x-oss-process=image%2Fresize%2Cw_750%2Climit_0)
+
 ### 基本命名规范
 
 >  变量名都用驼峰法 Camel
