@@ -82,8 +82,10 @@ class Stone
         this.Age = age;
     }
 
+    // 转换器写在被转换类型里面
     // Stone 到 MonKey 的显式转换
     public static explicit operator MonKey(Stone stone)
+    // sfter taking away the "public static explicit operator", all the remaining sentence just like The "ctor + Tap"
     {
         MonKey m = new MonKey();
         m.Age = stone.Age / 500;
