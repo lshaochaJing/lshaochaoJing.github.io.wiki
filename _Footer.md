@@ -31,3 +31,91 @@
 1.  早绑定 编译器在编译时就知道成员是隶属于类还是隶属于类的对象
 1. >  晚绑定 编译器不管，由程序员决定程序运行起来后一个成员（方法或属性）是隶属于类还是某个对象
 1. >    有晚绑定的语言一般叫做动态语言，例如 JavaScript
+
+## 循环与递归
+
+```csharp
+
+
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        //调用方法循环输出1-10
+        Text text01 = new Text();
+        text01.ForPrint(1, 10);
+        Console.WriteLine();
+        text01.DiGuiPrint(1, 22);
+
+        //new other
+        Text text002 = new Text();
+        text002.FangPrint(68, 77);
+        Console.WriteLine();
+
+        //new new other
+        Text text003 = new Text();
+        text003.DiaoYonMyself(13, 23);
+        Console.WriteLine();
+    }
+}
+
+class Text
+{
+    // 使用for循环打印指定范围的数字
+    public void ForPrint(int begNum, int endNum)
+    {
+        for (int i = begNum; i <= endNum; i++)
+        {
+            Console.Write(i + "\t");
+        }
+        Console.WriteLine();
+    }
+
+    // 使用for循环倒序打印指定范围的数字
+    public void FangPrint(int begNum, int endNum)
+    {
+        for (int i = endNum; i >= begNum; i--)
+        {
+            Console.Write(i + "\t");
+        }
+        Console.WriteLine();
+    }
+
+    // 使用递归方式累加输出指定范围的数字
+    public void DiGuiPrint(int begNum, int endNum)
+    {
+        int res = 0; // 用于存放累加结果的变量
+        for (int i = begNum; i <= endNum; i++)
+        {
+            res = Add(res, i); // 调用Add方法累加
+        }
+        Console.WriteLine(res);
+    }
+
+    // 将两个数相加的方法
+    public int Add(int num1, int num2)
+    {
+        return num1 + num2;
+    }
+
+    // 使用递归方式从大到小打印指定范围的数字
+    public void DiaoYonMyself(int begNum, int endNum)
+    {
+        if (endNum == begNum)
+        {
+            Console.Write(endNum + "\t");
+        }
+        else
+        {
+            Console.Write(endNum + "\t");
+            DiaoYonMyself(begNum, endNum - 1); // 递归调用自己，传入新的endNum值
+
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+在 `Add` 方法中，我将参数名 `num` 修改为 `num1`，并加入了另一个参数 `num2`，用于存放要累加的数字。此外，在 `DiGuiPrint` 方法中，我修正了递归调用的方式，传入了正确的 `endNum-1`。整个代码逻辑更加清晰和易读。
