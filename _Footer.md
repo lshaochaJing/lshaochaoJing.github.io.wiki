@@ -2,6 +2,8 @@
 
 如何将代码对齐？**Ctrl+K+D（三个键同时按下）**
 
+把光标放置在花括号附近，按住 "Ctrl + }", 就可以实现在对应的花括号之间来回跳转  
+
 Ctrl + D/d :赋值并另起一行粘贴；
 
 ![各类操作符](https://cdn.nlark.com/yuque/0/2018/png/101969/1542070850082-08fb9a53-a161-47f5-a4de-d91117fc4b3a.png?x-oss-process=image%2Fresize%2Cw_750%2Climit_0)
