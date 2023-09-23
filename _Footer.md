@@ -11,6 +11,8 @@
 * Ctrl + D/d :赋值并另起一行粘贴；
 * 快速生成for循环语句：for + (double)Tab，如果你继续按Tab键，光标就会在循环变量以及控制循环次数变量这两处来回跳转。
 
+一个类只能**继承于/自**一个基类，而一个类可以**实现**多个基接口。
+
 ![各类操作符](https://cdn.nlark.com/yuque/0/2018/png/101969/1542070850082-08fb9a53-a161-47f5-a4de-d91117fc4b3a.png?x-oss-process=image%2Fresize%2Cw_750%2Climit_0)
 
 ### 基本命名规范
