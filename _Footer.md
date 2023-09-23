@@ -5,6 +5,7 @@
 * "Ctrl + L"剪切一整行 或“Ctrl + X/x”
 * 完整声明完整属性：propfull + (double)Tab；简略声明属性：prop + (double)Tab
 * 快速生成索引器：ind + (double)Tab
+* 快速生成构造器：“ctor +(double)Tab”
 * 使用圆括号()，可以增加代码的可读性
 * 如何将代码对齐？**Ctrl+K+D（三个键同时按下）**
 * 把光标放置在花括号附近，按住 "Ctrl + }", 就可以实现在对应的花括号之间来回跳转  
