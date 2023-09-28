@@ -1,60 +1,53 @@
-"接口为解耦而生：高内聚，低耦合，方便单元测试" 这句话是在说明接口在软件设计中的作用和优势。
+"接口是完全未实现逻辑的'类'('纯虚类';只有函数成员;成员全部‘public’)"这句话是在说明接口的特性和定义。
 
-1. 高内聚：接口可以将相关的功能或行为组织在一起，使得一个类只负责某个特定的功能。通过将不同功能拆分成接口，可以保持代码的组织性和可读性。这样，每个类都可以专注于实现特定的接口，保持高内聚。
+接口是一种能力的抽象，它定义了一组操作或功能，但不提供具体的实现。接口只包含函数成员，而且这些成员都是公开的(public)，不包含任何具体的逻辑。接口相当于一个契约，要求实现接口的类去实现这些函数成员。
 
-2. 低耦合：接口也有助于降低类之间的依赖性，使得类之间的耦合程度降低。通过接口，类之间只需要依赖于接口而不是具体的实现类。这样，在修改一个类的实现时，不会影响其他类的功能。
-
-3. 方便单元测试：接口提供了良好的单元测试的支持。由于接口定义了行为和功能，可以通过使用模拟对象(Mock objects)来测试类与接口之间的交互。这样，可以独立地测试每个类的功能，而不受其他类的影响。
-
-下面的示例将帮助更好地理解上述观点：
+下面给出一个示例来说明这个概念：
 
 ```csharp
 // 定义一个接口
-public interface ILogger {
-    void Log(string message);
+interface IAnimal {
+    void Eat();
+    void Sleep();
 }
 
 // 实现接口的类
-public class ConsoleLogger : ILogger {
-    public void Log(string message) {
-        Console.WriteLine("Logging message: " + message);
+class Dog : IAnimal {
+    public void Eat() {
+        Console.WriteLine("The dog is eating.");
+    }
+
+    public void Sleep() {
+        Console.WriteLine("The dog is sleeping.");
     }
 }
 
-// 使用接口的类
-public class UserManager {
-    private ILogger logger;
-
-    public UserManager(ILogger logger) {
-        this.logger = logger;
+// 实现接口的类
+class Cat : IAnimal {
+    public void Eat() {
+        Console.WriteLine("The cat is eating.");
     }
 
-    public void CreateUser(string username, string password) {
-        // 一些创建用户的逻辑
-
-        // 使用接口的方法记录日志
-        logger.Log("Created user: " + username);
+    public void Sleep() {
+        Console.WriteLine("The cat is sleeping.");
     }
 }
 
-public class Program {
-    public static void Main(string[] args) {
-        // 创建一个 ConsoleLogger 的实例
-        ILogger logger = new ConsoleLogger();
+class Program {
+    static void Main(string[] args) {
+        // 创建 Dog 类的实例
+        Dog dog = new Dog();
+        dog.Eat();
+        dog.Sleep();
 
-        // 创建 UserManager 的实例，并将 ConsoleLogger 实例传递给它
-        UserManager userManager = new UserManager(logger);
-
-        // 执行 UserManager 的 CreateUser 方法
-        userManager.CreateUser("Alice", "123456");
+        // 创建 Cat 类的实例
+        Cat cat = new Cat();
+        cat.Eat();
+        cat.Sleep();
     }
 }
 ```
 
-在这个示例中，我们定义了一个接口 `ILogger`，它只有一个方法 `Log()`。然后，我们创建了一个实现这个接口的 `ConsoleLogger` 类，用于记录日志信息。
+在这个示例中，接口 `IAnimal` 定义了两个函数成员 `Eat()` 和 `Sleep()`，但并没有提供具体的实现。然后，我们分别创建了 `Dog` 和 `Cat` 类来实现接口 `IAnimal`。这两个类中都实现了接口中的函数成员。
 
-接下来，我们创建了一个使用 `ILogger` 接口的 `UserManager` 类。这个类在创建用户时，使用了 `ILogger` 接口的 `Log()` 方法来记录日志。
-
-通过使用接口，我们可以将 `UserManager` 类与具体的日志记录实现分离开来。这样，我们可以根据需要，轻松地替换日志记录的实现，例如使用文件日志记录器、数据库日志记录器等。同时，我们可以使用模拟对象(Mock objects)来测试 `UserManager` 类的功能，而不需要真正调用底层的日志记录器。
-
-这个示例展示了接口如何帮助实现高内聚、低耦合，并方便进行单元测试的优势。
+通过这个例子，我们可以看到接口中的函数成员只是定义了一个能力，要求实现该接口的类来提供具体的实现逻辑。实际上，我们也可以说接口是一个完全未实现逻辑的“类”，因为接口本身不提供任何具体的逻辑实现。只有实现接口的类才能给出这些函数成员的具体实现。
