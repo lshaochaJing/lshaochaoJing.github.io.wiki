@@ -1,5 +1,9 @@
 一个合格的程序员需要做到：会看书/文档；练习敲代码；学会使用搜索引擎解答疑惑。
 
+["箭头代码"的解决方案](https://mp.weixin.qq.com/s/rRlV_sresmxGDFt8RMFraQ)
+
+我并非第一个提到这种现象的人。实际上，这种深层次嵌套的代码甚至有一个名称。几十年前，Jeff Atwood 就为这种代码风格创造了 ([[箭头代码]](https://blog.codinghorror.com/flattening-arrow-code/)) 这个术语。
+
 * [静态构造器](https://www.bilibili.com/video/BV13b411b7Ht?t=2505.3&p=23)，静态构造器可以用来初始化/声明静态属性
 * F12可以访问类的源代码，“Ctrl + -”可以从源代码处返回
 * 全局变量叫字段，是放在类体里边的；局部变量是放在方法体里边的。
