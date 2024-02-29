@@ -26,3 +26,91 @@
    - 异常名称：KeyError（字典的key错误）
    - 解决方法：当处理字典时，确保访问的键存在于字典中，或者使用`get`方法并提供默认值，从而避免引发KeyError异常。
 
+当处理数组时，以下是针对上述6种情况的简单例子：
+
+1. 数组下标越界
+
+***
+
+```python
+arr = [1, 2, 3]
+try:
+    print(arr[3])  # 尝试访问数组的第四个元素，会引发IndexError异常
+except IndexError as e:
+    print("IndexError:", e)
+```
+
+***
+
+2. 类型错误
+
+***
+
+```python
+arr = [1, 2, 3]
+try:
+    print(arr + "hello")  # 尝试将整数数组和字符串相加，会引发TypeError异常
+except TypeError as e:
+    print("TypeError:", e)
+```
+
+***
+
+3. 属性错误
+
+***
+
+```python
+arr = [1, 2, 3]
+try:
+    arr.append(4)  # 误将属性名拼写错误，尝试使用未定义的属性，会引发AttributeError异常
+except AttributeError as e:
+    print("AttributeError:", e)
+```
+
+***
+
+4. 内存错误
+
+***
+
+```python
+arr = list(range(10**8))  # 创建一个包含1亿个元素的列表
+try:
+    huge_list = list(range(10**9))  # 尝试创建一个超过系统内存限制的列表，会引发MemoryError异常
+except MemoryError as e:
+    print("MemoryError:", e)
+```
+
+***
+
+5. 异常处理错误
+
+***
+
+```python
+try:
+    # 执行一些可能引发异常的操作
+    pass
+except Exception as e:  # 误使用了过于宽泛的异常捕获，可能会掩盖一些意外的异常
+    print("Exception handling error:", e)
+```
+
+***
+
+6. 索引错误
+
+***
+
+```python
+d = {"a": 1, "b": 2}
+try:
+    print(d["c"])  # 尝试访问字典中不存在的键，会引发KeyError异常
+except KeyError as e:
+    print("KeyError:", e)
+```
+
+***
+
+
+
