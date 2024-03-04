@@ -1,0 +1,41 @@
+在Python语言中，计算数学中的平方根可以通过以下几种方法来实现：
+
+1. **使用内置函数**
+   Python的 math 模块中提供了 sqrt() 函数，可以用于计算平方根。示例如下：
+ ***
+```python
+import math
+
+number = 25
+square_root = math.sqrt(number)
+print(square_root)  # 输出：5.0
+```
+ ***
+2. **使用指数运算**
+   通过使用指数运算符 **，可以将数的平方根表示为指数的幂。示例如下：
+ ***
+```python
+number = 25
+square_root = number ** 0.5
+print(square_root)  # 输出：5.0
+```
+ ***
+3. **使用自定义函数**
+   可以编写自定义函数来计算平方根，例如使用牛顿迭代法等数值计算方法来逼近平方根的值。示例如下：
+ ***
+```python
+def square_root_newton_method(number):
+    approx = number / 2.0  # 初始值可以是任意值
+    while True:
+        better = (approx + number / approx) / 2.0
+        if abs(better - approx) < 0.0001:
+            return better
+        approx = better
+
+number = 25
+square_root = square_root_newton_method(number)
+print(square_root)  # 输出：5.0
+```
+ ***
+这些方法都可以实现在Python中计算数学中的平方根。根据具体情况选择适合自己需求的方法进行计算。
+
