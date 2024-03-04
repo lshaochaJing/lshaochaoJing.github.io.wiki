@@ -1,0 +1,46 @@
+在Python中，一个方法需要返回多个值有以下几种方法可以实现：
+
+1. **返回元组**：在方法中使用 return 语句返回一个元组，元组中包含多个返回值。调用方法后，可以使用解构赋值的方式获取返回的多个值。
+ ***
+```python
+def get_multiple_values():
+    value1 = 10
+    value2 = "Hello"
+    return value1, value2
+
+result1, result2 = get_multiple_values()
+print(result1, result2)  # 输出：10 Hello
+```
+ ***
+2. **返回字典**：在方法中使用 return 语句返回一个包含多个值的字典，字典中包含多个键值对，每个键值对对应一个返回值。
+ ***
+```python
+def get_multiple_values_dict():
+    value1 = 10
+    value2 = "Hello"
+    return {"result1": value1, "result2": value2}
+
+result = get_multiple_values_dict()
+print(result["result1"], result["result2"])  # 输出：10 Hello
+```
+ ***
+3. **返回自定义对象**：在方法中创建一个包含多个属性的自定义对象，然后将该对象作为返回值。使用该对象的属性来获取多个返回值。
+ ***
+```python
+class MultipleValues:
+    def __init__(self, value1, value2):
+        self.value1 = value1
+        self.value2 = value2
+
+def get_multiple_values_obj():
+    value1 = 10
+    value2 = "Hello"
+    return MultipleValues(value1, value2)
+
+result = get_multiple_values_obj()
+print(result.value1, result.value2)  # 输出：10 Hello
+```
+ ***
+这些方法都可以实现在一个方法中返回多个值的需求。根据具体情况选择适合的方法来实现多个返回值。
+
+
